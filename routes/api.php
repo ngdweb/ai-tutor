@@ -4,6 +4,8 @@ use App\Http\Controllers\Api\CategoryApiController;
 use App\Http\Controllers\Api\VideoLearningApiController;
 use App\Http\Controllers\Api\LearnupCategoryApiController;
 use App\Http\Controllers\Api\LearnupApiController;
+use App\Http\Controllers\Api\LearnKoreanIosCategoryApiController;
+use App\Http\Controllers\Api\LearnEnglishCategoryApiController;
 use App\Http\Controllers\PrivateApiController;
 use App\Http\Middleware\VerifyApiBearerToken;
 use App\Http\Middleware\VerifySignedGetApi;
@@ -41,6 +43,16 @@ Route::middleware([VerifyApiBearerToken::class])->group(function () {
     Route::get('/learnup-words', [LearnupApiController::class, 'index'])->name('api.learnup.index');
     Route::get('/learnup-words/{id}', [LearnupApiController::class, 'show'])->name('api.learnup.show');
     Route::get('/learnup', [LearnupApiController::class, 'index'])->name('api.learnup.alias');
+
+    // Learn-Korean-iOS APIs (same shape as LearnUp, separate data + Learn-Korean-iOS upload folder)
+    Route::get('/learn-korean-ios-categories', [LearnKoreanIosCategoryApiController::class, 'index'])->name('api.learn-korean-ios-categories.index');
+    Route::post('/learn-korean-ios-categories/videos', [LearnKoreanIosCategoryApiController::class, 'videos'])->name('api.learn-korean-ios-categories.videos');
+    Route::get('/learn-korean-ios-categories/{id}', [LearnKoreanIosCategoryApiController::class, 'show'])->whereNumber('id')->name('api.learn-korean-ios-categories.show');
+
+    // Learn-English APIs (same shape, separate data + Learn-English upload folder)
+    Route::get('/learn-english-categories', [LearnEnglishCategoryApiController::class, 'index'])->name('api.learn-english-categories.index');
+    Route::post('/learn-english-categories/videos', [LearnEnglishCategoryApiController::class, 'videos'])->name('api.learn-english-categories.videos');
+    Route::get('/learn-english-categories/{id}', [LearnEnglishCategoryApiController::class, 'show'])->whereNumber('id')->name('api.learn-english-categories.show');
 });
 
 // HMAC-signed server-to-server endpoint: GET /api/get-api-key
