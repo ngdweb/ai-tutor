@@ -97,6 +97,55 @@
         }
         .nav-icon svg { width: 17px; height: 17px; flex-shrink: 0; }
 
+        /* ── Collapsible nav groups (dropdown) ── */
+        .nav-group { margin-bottom: 1px; }
+        .nav-group-toggle {
+            width: 100%;
+            display: flex; align-items: center; gap: 10px;
+            background: none; border: none; cursor: pointer;
+            -webkit-appearance: none; appearance: none;
+            text-align: left;
+            padding: 10px 12px;
+            margin-bottom: 2px;
+            font-family: inherit;
+            font-size: 14px; font-weight: 500;
+            color: var(--text-muted);
+            border-radius: 10px;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+        .nav-group-toggle:hover { background: var(--surface2); color: var(--text); }
+        .nav-group-toggle:focus { outline: none; }
+        .nav-group-toggle:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+        .nav-group-label {
+            flex: 1; min-width: 0;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .nav-caret {
+            width: 16px; height: 16px; flex-shrink: 0;
+            margin-left: auto;
+            color: var(--text-muted);
+            transition: transform 0.25s ease;
+        }
+        .nav-group.open > .nav-group-toggle { color: var(--text); font-weight: 600; }
+        .nav-group.open > .nav-group-toggle .nav-caret {
+            color: var(--primary-text);
+            transform: rotate(180deg);
+        }
+
+        .nav-group-items {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.3s ease, opacity 0.22s ease;
+        }
+        .nav-group.open > .nav-group-items {
+            max-height: 520px;
+            opacity: 1;
+            padding-bottom: 4px;
+        }
+        /* Sub-items sit indented under the group label (past the group icon). */
+        .nav-group-items .nav-item { font-size: 13.5px; padding: 9px 12px 9px 42px; }
+
         .sidebar-footer {
             padding: 14px 10px;
             border-top: 1px solid var(--border);
@@ -204,66 +253,156 @@
             Dashboard
         </a>
 
-        <div class="nav-section-title" style="margin-top:14px;">asm080(langla)</div>
+        <div class="nav-section-title" style="margin-top:14px;">Modules</div>
 
-        <a href="{{ route('categories.index') }}" class="nav-item {{ request()->routeIs('categories.*') ? 'active' : '' }}">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-            </span>
-            Categories
-        </a>
+        {{-- ── asm080(langla) ── --}}
+        @php $openLangla = request()->routeIs('categories.*') || request()->routeIs('video-learning.*') || request()->routeIs('api-list.index'); @endphp
+        <div class="nav-group {{ $openLangla ? 'open' : '' }}">
+            <button type="button" class="nav-group-toggle" onclick="toggleGroup(this)">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+                <span class="nav-group-label">asm080(langla)</span>
+                <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-group-items">
+                <a href="{{ route('categories.index') }}" class="nav-item {{ request()->routeIs('categories.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    Categories
+                </a>
+                <a href="{{ route('video-learning.index') }}" class="nav-item {{ request()->routeIs('video-learning.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="23 7 16 12 23 17 23 7"/>
+                            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                        </svg>
+                    </span>
+                    Video Learning with Word
+                </a>
+                <a href="{{ route('api-list.index') }}" class="nav-item {{ request()->routeIs('api-list.index') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </span>
+                    API List
+                </a>
+            </div>
+        </div>
 
-        <a href="{{ route('video-learning.index') }}" class="nav-item {{ request()->routeIs('video-learning.*') ? 'active' : '' }}">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polygon points="23 7 16 12 23 17 23 7"/>
-                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-                </svg>
-            </span>
-            Video Learning with Word
-        </a>
+        {{-- ── LearnUp with AI ── --}}
+        @php $openLearnup = request()->routeIs('learnup-categories.*') || request()->routeIs('learnup.*') || request()->routeIs('api-list.learnup'); @endphp
+        <div class="nav-group {{ $openLearnup ? 'open' : '' }}">
+            <button type="button" class="nav-group-toggle" onclick="toggleGroup(this)">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                <span class="nav-group-label">LearnUp with AI</span>
+                <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-group-items">
+                <a href="{{ route('learnup-categories.index') }}" class="nav-item {{ request()->routeIs('learnup-categories.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    LearnUp Categories
+                </a>
+                <a href="{{ route('learnup.index') }}" class="nav-item {{ request()->routeIs('learnup.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </span>
+                    LearnUp with AI
+                </a>
+                <a href="{{ route('api-list.learnup') }}" class="nav-item {{ request()->routeIs('api-list.learnup') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </span>
+                    API List
+                </a>
+            </div>
+        </div>
 
-        <a href="{{ route('api-list.index') }}" class="nav-item {{ request()->routeIs('api-list.index') ? 'active' : '' }}">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="16 18 22 12 16 6"/>
-                    <polyline points="8 6 2 12 8 18"/>
-                </svg>
-            </span>
-            API List
-        </a>
+        {{-- ── Learn Korean (iOS) ── --}}
+        @php $openKorean = request()->routeIs('learn-korean-ios-categories.*') || request()->routeIs('learn-korean-ios.*') || request()->routeIs('api-list.learn-korean-ios'); @endphp
+        <div class="nav-group {{ $openKorean ? 'open' : '' }}">
+            <button type="button" class="nav-group-toggle" onclick="toggleGroup(this)">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                <span class="nav-group-label">Learn Korean (iOS)</span>
+                <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-group-items">
+                <a href="{{ route('learn-korean-ios-categories.index') }}" class="nav-item {{ request()->routeIs('learn-korean-ios-categories.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    Learn Korean Categories
+                </a>
+                <a href="{{ route('learn-korean-ios.index') }}" class="nav-item {{ request()->routeIs('learn-korean-ios.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </span>
+                    Learn Korean (iOS)
+                </a>
+                <a href="{{ route('api-list.learn-korean-ios') }}" class="nav-item {{ request()->routeIs('api-list.learn-korean-ios') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </span>
+                    API List
+                </a>
+            </div>
+        </div>
 
-        <div class="nav-section-title" style="margin-top:14px;">LearnUp with AI</div>
-
-        <a href="{{ route('learnup-categories.index') }}" class="nav-item {{ request()->routeIs('learnup-categories.*') ? 'active' : '' }}">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-                </svg>
-            </span>
-            LearnUp Categories
-        </a>
-
-        <a href="{{ route('learnup.index') }}" class="nav-item {{ request()->routeIs('learnup.*') ? 'active' : '' }}">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-                </svg>
-            </span>
-            LearnUp with AI
-        </a>
-
-        <a href="{{ route('api-list.learnup') }}" class="nav-item {{ request()->routeIs('api-list.learnup') ? 'active' : '' }}">
-            <span class="nav-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="16 18 22 12 16 6"/>
-                    <polyline points="8 6 2 12 8 18"/>
-                </svg>
-            </span>
-            API List
-        </a>
+        {{-- ── Learn English ── --}}
+        @php $openEnglish = request()->routeIs('learn-english-categories.*') || request()->routeIs('learn-english.*') || request()->routeIs('api-list.learn-english'); @endphp
+        <div class="nav-group {{ $openEnglish ? 'open' : '' }}">
+            <button type="button" class="nav-group-toggle" onclick="toggleGroup(this)">
+                <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                <span class="nav-group-label">Learn English</span>
+                <svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="nav-group-items">
+                <a href="{{ route('learn-english-categories.index') }}" class="nav-item {{ request()->routeIs('learn-english-categories.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                        </svg>
+                    </span>
+                    Learn English Categories
+                </a>
+                <a href="{{ route('learn-english.index') }}" class="nav-item {{ request()->routeIs('learn-english.*') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </span>
+                    Learn English
+                </a>
+                <a href="{{ route('api-list.learn-english') }}" class="nav-item {{ request()->routeIs('api-list.learn-english') ? 'active' : '' }}">
+                    <span class="nav-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"/>
+                            <polyline points="8 6 2 12 8 18"/>
+                        </svg>
+                    </span>
+                    API List
+                </a>
+            </div>
+        </div>
     </nav>
 
     <div class="sidebar-footer">
@@ -315,6 +454,9 @@ function toggleSidebar() {
 function closeSidebar() {
     document.getElementById('sidebar').classList.remove('open');
     document.getElementById('overlay').classList.remove('visible');
+}
+function toggleGroup(btn) {
+    btn.closest('.nav-group').classList.toggle('open');
 }
 </script>
 <!-- SweetAlert2 for confirmation dialogs -->

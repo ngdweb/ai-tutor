@@ -6,6 +6,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\VideoLearningWordController;
 use App\Http\Controllers\LearnupWordController;
 use App\Http\Controllers\LearnupCategoryController;
+use App\Http\Controllers\LearnKoreanIosWordController;
+use App\Http\Controllers\LearnKoreanIosCategoryController;
+use App\Http\Controllers\LearnEnglishWordController;
+use App\Http\Controllers\LearnEnglishCategoryController;
 use App\Http\Controllers\ApiListController;
 use App\Http\Controllers\SecureMediaController;
 use App\Http\Middleware\ProtectAdminMediaUrls;
@@ -79,8 +83,62 @@ Route::middleware(['auth', ProtectAdminMediaUrls::class])->group(function () {
     Route::patch('/learnup-words/{id}/toggle-visibility', [LearnupWordController::class, 'toggleVisibility'])->name('learnup.toggle-visibility');
     Route::get('/learnup-words-list', [LearnupWordController::class, 'listAjax'])->name('learnup.list-ajax');
 
+    // ──────────────── Learn Korean (iOS) Module (independent clone) ────────────────
+    Route::post('/learn-korean-ios-words/{id}/stream', [LearnKoreanIosWordController::class, 'stream'])->whereNumber('id')->name('learn-korean-ios.stream');
+
+    // Learn Korean Categories
+    Route::get('/learn-korean-ios-categories', [LearnKoreanIosCategoryController::class, 'index'])->name('learn-korean-ios-categories.index');
+    Route::get('/learn-korean-ios-categories/create', [LearnKoreanIosCategoryController::class, 'create'])->name('learn-korean-ios-categories.create');
+    Route::post('/learn-korean-ios-categories', [LearnKoreanIosCategoryController::class, 'store'])->name('learn-korean-ios-categories.store');
+    Route::post('/learn-korean-ios-categories/reorder', [LearnKoreanIosCategoryController::class, 'reorder'])->name('learn-korean-ios-categories.reorder');
+    Route::get('/learn-korean-ios-categories/{id}/edit', [LearnKoreanIosCategoryController::class, 'edit'])->name('learn-korean-ios-categories.edit');
+    Route::post('/learn-korean-ios-categories/{id}/update', [LearnKoreanIosCategoryController::class, 'update'])->name('learn-korean-ios-categories.update');
+    Route::delete('/learn-korean-ios-categories/{id}', [LearnKoreanIosCategoryController::class, 'destroy'])->name('learn-korean-ios-categories.destroy');
+    Route::patch('/learn-korean-ios-categories/{id}/toggle-status', [LearnKoreanIosCategoryController::class, 'toggleStatus'])->name('learn-korean-ios-categories.toggle-status');
+
+    // Learn Korean content
+    Route::get('/learn-korean-ios-words', [LearnKoreanIosWordController::class, 'index'])->name('learn-korean-ios.index');
+    Route::get('/learn-korean-ios-words/create', [LearnKoreanIosWordController::class, 'create'])->name('learn-korean-ios.create');
+    Route::get('/learn-korean-ios-words/category/{categoryId}/videos', [LearnKoreanIosWordController::class, 'categoryVideos'])->whereNumber('categoryId')->name('learn-korean-ios.category-videos');
+    Route::post('/learn-korean-ios-words', [LearnKoreanIosWordController::class, 'store'])->name('learn-korean-ios.store');
+    Route::get('/learn-korean-ios-words/{id}', [LearnKoreanIosWordController::class, 'show'])->name('learn-korean-ios.show');
+    Route::get('/learn-korean-ios-words/{id}/edit', [LearnKoreanIosWordController::class, 'edit'])->name('learn-korean-ios.edit');
+    Route::post('/learn-korean-ios-words/{id}/update', [LearnKoreanIosWordController::class, 'update'])->name('learn-korean-ios.update');
+    Route::delete('/learn-korean-ios-words/{id}', [LearnKoreanIosWordController::class, 'destroy'])->name('learn-korean-ios.destroy');
+    Route::post('/learn-korean-ios-words/reorder', [LearnKoreanIosWordController::class, 'reorder'])->name('learn-korean-ios.reorder');
+    Route::patch('/learn-korean-ios-words/{id}/toggle-visibility', [LearnKoreanIosWordController::class, 'toggleVisibility'])->name('learn-korean-ios.toggle-visibility');
+    Route::get('/learn-korean-ios-words-list', [LearnKoreanIosWordController::class, 'listAjax'])->name('learn-korean-ios.list-ajax');
+
+    // ──────────────── Learn English Module (independent clone) ────────────────
+    Route::post('/learn-english-words/{id}/stream', [LearnEnglishWordController::class, 'stream'])->whereNumber('id')->name('learn-english.stream');
+
+    // Learn English Categories
+    Route::get('/learn-english-categories', [LearnEnglishCategoryController::class, 'index'])->name('learn-english-categories.index');
+    Route::get('/learn-english-categories/create', [LearnEnglishCategoryController::class, 'create'])->name('learn-english-categories.create');
+    Route::post('/learn-english-categories', [LearnEnglishCategoryController::class, 'store'])->name('learn-english-categories.store');
+    Route::post('/learn-english-categories/reorder', [LearnEnglishCategoryController::class, 'reorder'])->name('learn-english-categories.reorder');
+    Route::get('/learn-english-categories/{id}/edit', [LearnEnglishCategoryController::class, 'edit'])->name('learn-english-categories.edit');
+    Route::post('/learn-english-categories/{id}/update', [LearnEnglishCategoryController::class, 'update'])->name('learn-english-categories.update');
+    Route::delete('/learn-english-categories/{id}', [LearnEnglishCategoryController::class, 'destroy'])->name('learn-english-categories.destroy');
+    Route::patch('/learn-english-categories/{id}/toggle-status', [LearnEnglishCategoryController::class, 'toggleStatus'])->name('learn-english-categories.toggle-status');
+
+    // Learn English content
+    Route::get('/learn-english-words', [LearnEnglishWordController::class, 'index'])->name('learn-english.index');
+    Route::get('/learn-english-words/create', [LearnEnglishWordController::class, 'create'])->name('learn-english.create');
+    Route::get('/learn-english-words/category/{categoryId}/videos', [LearnEnglishWordController::class, 'categoryVideos'])->whereNumber('categoryId')->name('learn-english.category-videos');
+    Route::post('/learn-english-words', [LearnEnglishWordController::class, 'store'])->name('learn-english.store');
+    Route::get('/learn-english-words/{id}', [LearnEnglishWordController::class, 'show'])->name('learn-english.show');
+    Route::get('/learn-english-words/{id}/edit', [LearnEnglishWordController::class, 'edit'])->name('learn-english.edit');
+    Route::post('/learn-english-words/{id}/update', [LearnEnglishWordController::class, 'update'])->name('learn-english.update');
+    Route::delete('/learn-english-words/{id}', [LearnEnglishWordController::class, 'destroy'])->name('learn-english.destroy');
+    Route::post('/learn-english-words/reorder', [LearnEnglishWordController::class, 'reorder'])->name('learn-english.reorder');
+    Route::patch('/learn-english-words/{id}/toggle-visibility', [LearnEnglishWordController::class, 'toggleVisibility'])->name('learn-english.toggle-visibility');
+    Route::get('/learn-english-words-list', [LearnEnglishWordController::class, 'listAjax'])->name('learn-english.list-ajax');
+
     // API List & Documentation (per module)
     Route::get('/api-list', [ApiListController::class, 'index'])->name('api-list.index');
     Route::get('/learnup-api-list', [ApiListController::class, 'learnup'])->name('api-list.learnup');
+    Route::get('/learn-korean-ios-api-list', [ApiListController::class, 'learnKoreanIos'])->name('api-list.learn-korean-ios');
+    Route::get('/learn-english-api-list', [ApiListController::class, 'learnEnglish'])->name('api-list.learn-english');
 });
 
